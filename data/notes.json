@@ -1,5 +1,14 @@
 [
   {
+    "date": "2026-12-08",
+    "type": "update",
+    "title": "Added experiment: Glass Venus",
+    "link": "/playground/glass-venus/",
+    "tags": [
+      "AI"
+    ]
+  },
+  {
     "date": "2026-11-13",
     "type": "note",
     "title": "一隻用點畫出來的鯨魚",

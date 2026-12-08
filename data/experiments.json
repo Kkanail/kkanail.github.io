@@ -1,5 +1,34 @@
 [
   {
+    "slug": "glass-venus",
+    "title": "Glass Venus",
+    "date": "2026-12-08",
+    "description": "A Venus de Milo head in clear liquid glass, ray-traced live in the browser. Drag to turn it, melt it, and tune the refraction, rainbow edges and studio lights. Made with Claude.",
+    "tags": [
+      "AI",
+      "WebGL",
+      "Interaction"
+    ],
+    "label": "New",
+    "link": "/playground/glass-venus/",
+    "thumb": "/playground/glass-venus/thumb.jpg",
+    "notes": "原本在替另一個專案挑維納斯雕像的角度，挑著挑著開小差，想試試參考圖裡那種液態玻璃的質感。\n\n做出來才發現實心玻璃很誠實：光線穿過整顆頭，五官會被折射得散掉，只剩一團亮亮的玻璃。所以加了「臉部清晰度」，在真實的折射和保留五官之間混合，往右推臉就回來了。\n\n玻璃是在瀏覽器裡即時追光線算出來的，地上的影子和光斑也是。停手之後畫面會一幀一幀變細緻，等它算完最漂亮。",
+    "refs": [
+      {
+        "label": "\"Venus De Milo head\" by Denisko1 — Sketchfab, CC BY 4.0 (modified: smoothed, glass material)",
+        "url": "https://sketchfab.com/3d-models/none-e851be9109d3419287d6e5d9241748c9"
+      },
+      {
+        "label": "Liquid glass reference image",
+        "note": "Kailan 收藏的液態玻璃參考圖，用來對質感、棚燈的黑色帶和淺灰藍背景"
+      },
+      {
+        "label": "lil-gui (MIT) — control panel",
+        "url": "https://lil-gui.georgealways.com"
+      }
+    ]
+  },
+  {
     "slug": "particle-whale",
     "title": "Particle Whale",
     "date": "2026-11-13",
@@ -40,7 +69,6 @@
       "WebGL",
       "Typography"
     ],
-    "label": "New",
     "link": "/playground/glass-k/",
     "thumb": "/playground/glass-k/thumb.png",
     "notes": "首頁上那顆玻璃 K，是用 three.js 做的 3D 效果：透過 K 看到的標題會被折射，邊緣有彩虹，滑鼠碰到時表面會像液體一樣起漣漪。下面一步一步拆解它是怎麼做出來的。\n\n① 準備 3D 舞台。three.js 是一套幫你操作 WebGL（瀏覽器內建的 3D 繪圖功能）的工具。先建立三樣東西：場景（放東西的空間）、相機（從哪裡看）、渲染器（每秒把畫面畫 60 次）。\n\n② 把標題變成一張圖。網頁上的文字不在 3D 世界裡，玻璃折射不到它。所以先用 <canvas> 把標題的每個字，照它在網頁上的位置畫成一張圖，貼在 K 後面的一塊平面上。網頁上原本的文字只是變透明，搜尋引擎和螢幕閱讀器還是讀得到。\n\n③ 做出立體的 K。先拿到 K 的平面外框：從字體檔裡只抽出 K 這一個字的輪廓。再用 ExtrudeGeometry 把它「擠」成有厚度的立體字，像擠牙膏一樣；加上倒角（bevel），邊緣就變得圓潤，會反光。\n\n④ 讓它變成玻璃。材質用 MeshPhysicalMaterial，調四個數字：transmission = 1，讓光可以穿過；thickness，玻璃越厚，後面的東西彎得越多（面板上的 Refraction）；ior 折射率，玻璃大約是 1.5；dispersion，不同顏色的光彎的角度不一樣，邊緣就會分出彩虹（面板上的 Rainbow）。\n\n⑤ 液體漣漪（最有趣的一步）。K 的形狀其實沒有變，變的是「表面朝哪個方向」。滑鼠移動時，用 Raycaster 從滑鼠位置射出一條看不見的線，找到它碰到 K 的那一點，記下位置和時間。接著在著色器（shader，決定每個像素顏色的小程式）裡，每個像素都算出自己離那一點多遠、波紋已經擴散到哪裡，再用 cos 讓表面的朝向（法線）輕輕歪一下。光穿過時就被折到不同方向，看起來就像水波一圈圈往外擴散、慢慢變淡。\n\n⑥ 果凍彈跳。點擊時給 K 一個「彈簧」：先給它一點速度，每一幀都把它往原位拉回來，再加一點阻力讓它慢下來。這樣 K 就會被壓扁、彈回、晃幾下再停住。面板上的 Jelly 就是彈簧的幅度。\n\n⑦ 沒人碰時自轉。記下滑鼠最後一次移動的時間，超過 3 秒就讓 K 慢慢加速旋轉；滑鼠一動，就把角度平滑地轉回最近的正面，不會突然跳回去。\n\n⑧ 實驗台怎麼運作。上面每一個效果都只是一個數字設定。滑桿一動就改那個數字，畫面下一幀就套用。按 Copy settings 會把目前的數字複製成一行文字，首頁讀的是同一組設定，所以貼回去就能讓首頁長得一模一樣。",
@@ -77,7 +105,6 @@
       "Canvas",
       "ASCII"
     ],
-    "label": "New",
     "link": "/playground/goldfish/",
     "thumb": "/playground/goldfish/thumb.png",
     "notes": "從 daoho.dev 的 ASCII 錦鯉池出發，想做成我自己的金魚版本。第一版是側面的線稿金魚，鰭和尾巴用一條條字元畫成髮絲；但側面的魚轉身要翻面，游起來很亂，最後改成從上往下看。\n\n上視角裡有三隻：獅頭（頭上的肉瘤是一顆顆凸起的色磚）、紅白出目金（眼睛凸在兩側）、琉金。身體用 daoho 那種有底色的格子，鰭和尾巴維持線條，下面墊淡淡的格子。\n\n後來加了陰影（光從左上來，交疊時影子會落在下面那隻魚身上），還有亮暗相間的水波反光。可以切白底和黑底，也能拖滑桿改字元大小。",
@@ -115,7 +142,6 @@
       "Interaction",
       "Canvas"
     ],
-    "label": "New",
     "link": "/playground/dot-field/",
     "thumb": "/playground/dot-field/thumb.png",
     "notes": "首頁左邊的互動區塊。滑鼠靠近時，附近的點會變大、被推開、染成紫色；沒有滑鼠時，會有一個看不見的游標自己慢慢飄，手機上也不會是死的。\n\n它是一個可以替換的插槽：所有首頁效果都照同一個 mount(el) 格式寫，之後換效果不用動網站其他地方。",
